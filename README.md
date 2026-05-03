@@ -1,6 +1,6 @@
 # CodeToWord
 
-**[中文](README.md) | English**
+**[中文](README_CN.md) | English**
 
 CodeToWord is an offline Windows desktop tool for formatting code and copying it as rich-text code blocks ready to paste into Microsoft Word or WPS Word. Built with Electron, Vite, React, and TypeScript, it provides code editing, syntax highlighting, formatting, preview, copy-to-Word, theming, and display customization out of the box.
 
