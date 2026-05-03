@@ -150,6 +150,16 @@ Both development mode and the packaged application will look for binaries in thi
 - `Ctrl+L` — Clear editor
 - `Ctrl+,` — Open settings
 
+## Screenshots
+
+#### Light Theme
+
+![image-20260504005208205](media/image-20260504005208205.png)
+
+#### Dark Theme
+
+![image-20260504005244569](media/image-20260504005244569.png)
+
 ## What to Commit
 
 The repository should contain only source code and configuration files:

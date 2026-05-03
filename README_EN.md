@@ -150,6 +150,16 @@ resources/formatters/win32/
 - `Ctrl+L`：清空编辑区
 - `Ctrl+,`：打开设置
 
+## 应用界面
+
+#### 浅色
+
+![image-20260504005208205](media/image-20260504005208205.png)
+
+#### 深色
+
+![image-20260504005244569](media/image-20260504005244569.png)
+
 ## 提交到仓库的内容
 
 仓库建议只保留源码和配置文件，包括：
@@ -167,3 +177,4 @@ resources/formatters/win32/
 - `.gitignore`
 
 不要提交依赖目录、构建产物、安装包、缓存、日志和本地环境文件，例如 `node_modules/`、`dist/`、`dist-electron/`、`release/`、`coverage/`、`.vite/`、`*.log`、`.env*` 等。
+
