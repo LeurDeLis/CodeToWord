@@ -4,7 +4,7 @@
   "description": "Windows desktop code formatter and Word-friendly rich text highlighter.",
   "productName": "CodeToWord",
   "main": "dist-electron/main/main.js",
-  "author": "CodeToWord Contributors",
+  "author": "LeurDeLis",
   "license": "MIT",
   "private": true,
   "scripts": {
@@ -18,7 +18,10 @@
     "typecheck:renderer": "tsc -p tsconfig.json --noEmit",
     "typecheck:main": "tsc -p tsconfig.main.json --noEmit",
     "test": "vitest run",
-    "dist": "npm run build && electron-builder --win nsis portable"
+    "stop:app": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Get-Process CodeToWord -ErrorAction SilentlyContinue | Stop-Process -Force\"",
+    "clean:release": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"if (Test-Path -LiteralPath 'release') { Remove-Item -LiteralPath 'release' -Recurse -Force }\"",
+    "dist": "npm run build && electron-builder --win nsis portable",
+    "dist:fresh": "npm run stop:app && npm run clean:release && npm run dist"
   },
   "dependencies": {
     "@codemirror/lang-cpp": "^6.0.2",

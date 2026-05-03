@@ -1,6 +1,7 @@
 import { BrowserWindow, app, screen } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
+import { getAppIconPath } from './resources';
 
 export type SavedWindowBounds = {
   x?: number;
@@ -97,6 +98,7 @@ export function createMainWindow(isDark = false) {
     show: false,
     backgroundColor: isDark ? '#101722' : '#f7f8fb',
     title: 'CodeToWord',
+    icon: getAppIconPath(),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,

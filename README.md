@@ -1,39 +1,33 @@
 # CodeToWord
 
-CodeToWord 是一款离线运行的 Windows 桌面工具，用于将代码格式化并复制为适合粘贴到 Microsoft Word / WPS Word 的富文本代码块。软件基于 Electron、Vite、React 和 TypeScript 开发，内置代码编辑、语法高亮、格式化、预览、复制到 Word、主题和显示参数配置等功能。
+**[中文](README.md) | English**
 
-## 软件信息
+CodeToWord is an offline Windows desktop tool for formatting code and copying it as rich-text code blocks ready to paste into Microsoft Word or WPS Word. Built with Electron, Vite, React, and TypeScript, it provides code editing, syntax highlighting, formatting, preview, copy-to-Word, theming, and display customization out of the box.
 
-- 当前版本：0.1.0
-- 发布日期：2026-04-26
-- 作者：MFK
-- 开源链接：https://github.com/MFK/CodeToWord
+## Key Features
 
-## 主要功能
+- Open, edit, and save local code files.
+- Automatic language detection with manual override.
+- Code formatting for JavaScript, TypeScript, HTML, CSS, JSON, YAML, Markdown, C/C++, Python, and Shell.
+- Syntax highlighting and rich-text copy for XML, SQL, Java, C#, PHP, Ruby, Go, Rust, Plain Text, and more.
+- Shiki-powered theme preview — what you see is what gets pasted into Word.
+- Configurable font family, font size, line numbers, line wrapping, background, border, and copy mode.
+- Copy as rich HTML, plain text, HTML source, or Markdown fenced code block.
+- Chinese and English UI.
 
-- 支持打开、编辑、保存本地代码文件。
-- 支持自动识别语言，也可以手动选择语言。
-- 支持 JavaScript、TypeScript、HTML、CSS、JSON、YAML、Markdown、C/C++、Python、Shell 等语言的格式化。
-- 支持 XML、SQL、Java、C#、PHP、Ruby、Go、Rust、Plain Text 等语言的高亮和富文本复制。
-- 支持 Shiki 主题预览，预览效果用于复制到 Word。
-- 支持字体、字号、行号、换行、背景、边框、复制模式等设置。
-- 支持复制富文本 HTML、纯文本、HTML 源码和 Markdown 代码块。
-- 支持中文和英文界面。
-- 帮助菜单中的“关于本软件”会显示版本号、发布日期、作者和开源链接。
+## Requirements
 
-## 环境要求
+- OS: Windows 10 / Windows 11
+- Node.js: 18 or later
+- npm: 9 or later
+- Optional external formatters:
+  - `clang-format.exe` — C/C++ formatting
+  - `ruff.exe` or `black.exe` — Python formatting
+  - `shfmt.exe` — Shell formatting
 
-- 操作系统：Windows 10 / Windows 11
-- Node.js：18 或更高版本
-- npm：9 或更高版本
-- 可选外部格式化器：
-  - `clang-format.exe`：用于 C/C++ 格式化
-  - `ruff.exe` 或 `black.exe`：用于 Python 格式化
-  - `shfmt.exe`：用于 Shell 格式化
+The application runs entirely offline. It never uploads user code, calls remote APIs, or loads from a CDN. User settings are stored in the Electron `userData` directory (Windows AppData).
 
-应用默认离线运行，不上传用户代码，不依赖远程接口，不使用 CDN。用户配置保存在 Electron `userData` 目录中，也就是 Windows AppData 下的应用数据目录。
-
-## 项目结构
+## Project Structure
 
 ```text
 CodeToWord/
@@ -45,123 +39,124 @@ CodeToWord/
   electron-builder.yml
   index.html
   src/
-    main/              Electron 主进程、菜单、窗口、文件、剪贴板和格式化进程
-    renderer/          React 渲染进程、编辑器、预览、设置和状态栏
-    shared/            语言、主题、设置、示例和共享类型
+    main/              Electron main process, menu, window, file I/O, clipboard, and formatter process
+    renderer/          React renderer process, editor, preview, settings, and status bar
+    shared/            Languages, themes, settings, samples, and shared types
   resources/
-    formatters/        可选本地格式化器目录
+    formatters/        Optional local formatter binaries
+    icon/              Application icons
   tests/
-    unit/              单元测试
+    unit/              Unit tests
 ```
 
-## 安装和使用
+## Installation & Usage
 
-### 1. 获取源码
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/MFK/CodeToWord.git
+git clone https://github.com/LeurDeLis/CodeToWord
 cd CodeToWord
 ```
 
-如果是直接下载源码压缩包，解压后进入项目根目录即可。
+You can also download the source archive and extract it.
 
-### 2. 安装依赖
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 3. 开发模式运行
+### 3. Run in Development Mode
 
 ```bash
 npm run dev
 ```
 
-开发模式会同时启动 Vite 渲染进程和 Electron 主进程。
+This starts the Vite dev server and the Electron main process concurrently.
 
-### 4. 使用软件
+### 4. Using the Application
 
-1. 点击工具栏的打开按钮，或使用 `Ctrl+O` 打开代码文件。
-2. 在左侧编辑区粘贴或编辑代码。
-3. 根据需要选择语言、主题、字体、字号和是否显示行号。
-4. 点击“格式化”或使用 `Ctrl+Shift+F` 格式化代码。
-5. 在右侧预览区确认效果。
-6. 点击“复制到 Word”或使用 `Ctrl+Shift+C`，再粘贴到 Microsoft Word / WPS Word。
-7. 通过工具栏设置按钮或 `Ctrl+,` 打开设置面板。
-8. 通过菜单“帮助 -> 关于本软件”查看版本信息和开源链接。
+1. Click the **Open** button on the toolbar or press `Ctrl+O` to open a code file.
+2. Paste or edit code in the left editor pane.
+3. Choose a language, theme, font, font size, and whether to show line numbers.
+4. Click **Format** or press `Ctrl+Shift+F` to format the code.
+5. Verify the result in the right preview pane.
+6. Click **Copy to Word** or press `Ctrl+Shift+C`, then paste into Microsoft Word / WPS Word.
+7. Open the settings panel via the toolbar button or `Ctrl+,`.
+8. View version info and the repository link via **Help → About**.
 
-## 开发、测试和部署
+## Development, Testing & Deployment
 
-### 类型检查
+### Type Checking
 
 ```bash
 npm run typecheck
 ```
 
-### 单元测试
+### Unit Tests
 
 ```bash
 npm run test
 ```
 
-### 构建
+### Build
 
 ```bash
 npm run build
 ```
 
-该命令会构建渲染进程和 Electron 主进程，输出目录为：
+This builds both the renderer and the Electron main process. Output directories:
 
-- `dist/`：渲染进程构建产物
-- `dist-electron/`：主进程构建产物
+- `dist/` — renderer build artifacts
+- `dist-electron/` — main process build artifacts
 
-### 打包 Windows 安装包和便携版
+### Package for Windows (Installer + Portable)
 
 ```bash
 npm run dist
 ```
 
-打包产物输出到 `release/`，通常包含：
+Artifacts are written to `release/` and typically include:
 
-- NSIS 安装包：`release/*Setup*.exe`
-- 便携版程序：`release/*portable*.exe` 或 `release/*0.1.0*.exe`
-- 解包目录：`release/win-unpacked/`
+- NSIS installer: `release/*Setup*.exe`
+- Portable executable: `release/*portable*.exe` or `release/*0.1.0*.exe`
+- Unpacked directory: `release/win-unpacked/`
 
-这些构建产物不需要提交到源码仓库。
+These build artifacts should not be committed to the repository.
 
-## 本地格式化器配置
+## Local Formatter Configuration
 
-可选二进制格式化器可以放在：
+Optional formatter binaries can be placed in:
 
 ```text
 resources/formatters/win32/
 ```
 
-支持的文件名：
+Supported file names:
 
 - `clang-format.exe`
 - `ruff.exe`
 - `black.exe`
 - `shfmt.exe`
 
-开发模式和打包后都会优先读取该目录下的本地二进制文件。如果不存在，会尝试从系统 `PATH` 查找同名命令。二进制格式化器属于运行依赖或发布资源，默认不提交到源码仓库。
+Both development mode and the packaged application will look for binaries in this directory first. If not found, the app falls back to the system `PATH`. Formatter binaries are runtime dependencies and should not be committed to the repository.
 
-## 常用快捷键
+## Keyboard Shortcuts
 
-- `Ctrl+O`：打开文件
-- `Ctrl+S`：保存当前代码
-- `Ctrl+Shift+F`：格式化代码
-- `Ctrl+Shift+C`：复制到 Word
-- `Ctrl+L`：清空编辑区
-- `Ctrl+,`：打开设置
+- `Ctrl+O` — Open file
+- `Ctrl+S` — Save current code
+- `Ctrl+Shift+F` — Format code
+- `Ctrl+Shift+C` — Copy to Word
+- `Ctrl+L` — Clear editor
+- `Ctrl+,` — Open settings
 
-## 提交到仓库的内容
+## What to Commit
 
-仓库建议只保留源码和配置文件，包括：
+The repository should contain only source code and configuration files:
 
 - `src/`
 - `tests/`
-- `resources/` 中的说明文件和非二进制配置
+- `resources/` (documentation and non-binary config only)
 - `package.json`
 - `package-lock.json`
 - `vite.config.ts`
@@ -169,6 +164,7 @@ resources/formatters/win32/
 - `electron-builder.yml`
 - `index.html`
 - `README.md`
+- `README_EN.md`
 - `.gitignore`
 
-不要提交依赖目录、构建产物、安装包、缓存、日志和本地环境文件，例如 `node_modules/`、`dist/`、`dist-electron/`、`release/`、`coverage/`、`.vite/`、`*.log`、`.env*` 等。
+Do not commit dependencies, build artifacts, installers, caches, logs, or local environment files such as `node_modules/`, `dist/`, `dist-electron/`, `release/`, `coverage/`, `.vite/`, `*.log`, `.env*`, etc.
