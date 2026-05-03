@@ -1,0 +1,29 @@
+appId: com.codeword.formatter
+productName: CodeToWord
+copyright: Copyright (c) 2026 CodeToWord
+directories:
+  output: release
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
+asar: true
+extraResources:
+  - from: resources
+    to: resources
+win:
+  signAndEditExecutable: false
+  executableName: CodeToWord
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: CodeToWord
