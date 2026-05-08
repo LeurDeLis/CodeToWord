@@ -12,6 +12,7 @@ extraResources:
   - from: resources
     to: resources
 win:
+  icon: resources/icon/app_icon.png
   signAndEditExecutable: false
   executableName: CodeToWord
   target:

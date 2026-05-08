@@ -32,8 +32,3 @@ pnpm-debug.log*
 .vscode/
 .DS_Store
 Thumbs.db
-
-# Packaged or downloaded formatter binaries
-resources/formatters/**/*.exe
-resources/formatters/**/*.dll
-!resources/formatters/**/README.md

@@ -281,21 +281,36 @@ function buildClangStyle(input: FormatterInput) {
 async function formatWithClang(input: FormatterInput): Promise<FormatterOutput> {
   const executable = getFormatterBinary('clang-format.exe');
   const assumedFile = input.language === 'c' ? 'input.c' : 'input.cpp';
-  const code = await runExternalFormatter({
-    executable,
-    fallbackCommand: 'clang-format',
-    args: [`--style=${buildClangStyle(input)}`, `--assume-filename=${assumedFile}`],
-    stdin: input.code,
-    timeoutMs: input.options.timeoutMs,
-    formatterName: 'clang-format',
-    language: input.language
-  });
+  
+  try {
+    const code = await runExternalFormatter({
+      executable,
+      fallbackCommand: 'clang-format',
+      args: [`--style=${buildClangStyle(input)}`, `--assume-filename=${assumedFile}`],
+      stdin: input.code,
+      timeoutMs: input.options.timeoutMs,
+      formatterName: 'clang-format',
+      language: input.language
+    });
 
-  return {
-    code,
-    formatted: true,
-    formatterName: 'clang-format'
-  };
+    return {
+      code,
+      formatted: true,
+      formatterName: 'clang-format'
+    };
+  } catch (error) {
+    if (isFormatterMissing(error)) {
+      return {
+        code: input.code,
+        formatted: false,
+        formatterName: 'clang-format',
+        warnings: [
+          '未找到 clang-format 格式化器。请把 clang-format.exe 放到 resources/formatters/win32，或将其加入 PATH。'
+        ]
+      };
+    }
+    throw error;
+  }
 }
 
 async function formatWithPython(input: FormatterInput): Promise<FormatterOutput> {
@@ -409,21 +424,35 @@ async function formatWithShell(input: FormatterInput): Promise<FormatterOutput> 
     args.push('-s');
   }
 
-  const code = await runExternalFormatter({
-    executable,
-    fallbackCommand: 'shfmt',
-    args,
-    stdin: input.code,
-    timeoutMs: input.options.timeoutMs,
-    formatterName: 'shfmt',
-    language: input.language
-  });
+  try {
+    const code = await runExternalFormatter({
+      executable,
+      fallbackCommand: 'shfmt',
+      args,
+      stdin: input.code,
+      timeoutMs: input.options.timeoutMs,
+      formatterName: 'shfmt',
+      language: input.language
+    });
 
-  return {
-    code,
-    formatted: true,
-    formatterName: 'shfmt'
-  };
+    return {
+      code,
+      formatted: true,
+      formatterName: 'shfmt'
+    };
+  } catch (error) {
+    if (isFormatterMissing(error)) {
+      return {
+        code: input.code,
+        formatted: false,
+        formatterName: 'shfmt',
+        warnings: [
+          '未找到 shfmt 格式化器。请把 shfmt.exe 放到 resources/formatters/win32，或将其加入 PATH。'
+        ]
+      };
+    }
+    throw error;
+  }
 }
 
 export async function formatCode(input: FormatterInput): Promise<FormatterOutput> {
